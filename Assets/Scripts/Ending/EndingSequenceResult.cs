@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 
 [Serializable]
 public class EndingSequenceResult
@@ -9,4 +10,8 @@ public class EndingSequenceResult
     public EndingSceneDType sceneD;
     public EndingSceneEType sceneE;
     public EndingSceneFType sceneF;
+
+    // 추가 히든 엔딩
+    public bool moneyLoverEnding;
+    public bool burnoutEnding;
 }

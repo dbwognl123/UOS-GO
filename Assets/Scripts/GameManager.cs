@@ -121,12 +121,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int midtermScore = 0; // 0 ~ 30
     [SerializeField] private int finalScore = 0;   // 0 ~ 30
 
-    [Header("Attendance")]
+    [Header("Academic Warning")]
     [SerializeField] private int absenceCount = 0;
     [SerializeField] private int lastAbsenceWeek = 0;
 
     public int AbsenceCount => absenceCount;
-    public bool HasAcademicWarning => absenceCount >= 4;
+
+    // 현재 EndingScene이 학사경고 전용인지 구분
+    public bool IsAcademicWarningEnding { get; private set; } = false;
 
     [Header("Meeting")]
     public bool meetingSceneScheduled = false;
@@ -195,6 +197,8 @@ public class GameManager : MonoBehaviour
     public bool talkedToRomanceThisWeek = false;
     [Header("Final Romance")]
     public bool finalConfessionResolved = false;
+
+
     private readonly int[] allClassrooms =
     {
         01, 03, 04, 05, 06, 07,
@@ -351,6 +355,8 @@ public class GameManager : MonoBehaviour
 
         absenceCount = 0;
         lastAbsenceWeek = 0;
+        IsAcademicWarningEnding = false;
+        Time.timeScale = 1f;
 
         endingGraduateSchoolUnlocked = false;
 
@@ -639,38 +645,53 @@ public class GameManager : MonoBehaviour
     }
 
 
+
+    public int CalculateIntelligenceGain(int baseGain)
+    {
+        if (CurrentPlayer == null)
+            return 0;
+
+        float multiplier = 1f;
+
+        // 지능 획득 시에만 캐릭터 배율 적용
+        if (baseGain > 0 &&
+            CurrentPlayer.activeCharacterAbility != null)
+        {
+            multiplier =
+                CurrentPlayer.activeCharacterAbility.intelligenceMultiplier;
+
+            if (multiplier <= 0f)
+                multiplier = 1f;
+        }
+
+        int adjustedGain = baseGain > 0
+            ? Mathf.RoundToInt(baseGain * multiplier)
+            : baseGain;
+
+        // 실제 스탯에 반영될 변화량
+        int finalValue = Mathf.Max(
+            0,
+            CurrentPlayer.intelligence + adjustedGain
+        );
+
+        return finalValue - CurrentPlayer.intelligence;
+    }
+
     public void AddIntelligence(int value)
     {
         if (CurrentPlayer == null)
             return;
 
-        // 캐릭터 고유 능력 적용
-        int finalValue =
-            CharacterEffectCalculator.GetIntelligenceGain(
-                value,
-                CurrentPlayer.activeCharacterAbility
-            );
+        int actualGain = CalculateIntelligenceGain(value);
 
-        int before = CurrentPlayer.intelligence;
-
-        CurrentPlayer.intelligence = Mathf.Max(
-            0,
-            CurrentPlayer.intelligence + finalValue
-        );
-
-        int actualChange =
-            CurrentPlayer.intelligence - before;
+        CurrentPlayer.intelligence += actualGain;
 
         OnPlayerStatChanged?.Invoke(
             PlayerStatType.Intelligence,
-            actualChange
+            actualGain
         );
 
         OnPlayerStatsRefreshed?.Invoke();
-
-        Debug.Log(
-            $"[Character] 지능 변화: {value} → {actualChange}"
-        );
     }
 
     public void AddMaxHealth(int value)
@@ -1579,45 +1600,72 @@ public class GameManager : MonoBehaviour
         SceneTransitionManager.Instance.LoadScene("MainScene");
     }
 
+
     public void SkipSchool()
     {
-        if (CurrentPlayer == null)
+        if (CurrentPlayer == null || IsAcademicWarningEnding)
             return;
 
-        // 한 주차에 결석은 한 번만 기록
-        if (lastAbsenceWeek != CurrentWeek)
+        // 같은 주차에서 결석 중복 처리 방지
+        if (lastAbsenceWeek == CurrentWeek)
+            return;
+
+        lastAbsenceWeek = CurrentWeek;
+        absenceCount++;
+
+        // 휴식 보상
+        AddMaxHealth(30);
+        AddHappiness(15);
+
+        // 학교생활력 감소
+        AddCampusLife(-30);
+
+        Debug.Log(
+            $"[Attendance] 결석 {absenceCount}/4회"
+        );
+
+        // 4번째 결석이면 즉시 학사경고 엔딩
+        if (absenceCount >= 4)
         {
-            lastAbsenceWeek = CurrentWeek;
-            absenceCount++;
-
-            // 휴식 보상
-            AddMaxHealth(20);
-            AddHappiness(10);
-
-            // 결석 패널티
-            AddCampusLife(-30);
-
-            Debug.Log(
-                $"[Attendance] 누적 결석: {absenceCount}회 / " +
-                $"최대체력: {CurrentPlayer.maxHealth} / " +
-                $"행복: {CurrentPlayer.happiness} / " +
-                $"학교생활력: {CurrentPlayer.campusLife}"
-            );
-
-            if (HasAcademicWarning)
-            {
-                Debug.Log(
-                    "[Ending] 학사경고 히든 엔딩 조건 달성!"
-                );
-            }
-
-            // 결석 기록 및 스탯 저장
-            SaveGame();
+            StartAcademicWarningEnding();
+            return;
         }
 
-        // 기존 저녁 이동
+        // 1~3회 결석은 기록 저장 후 저녁으로 이동
+        SaveGame();
+
         SceneTransitionManager.Instance.LoadScene(
             "EveningScene"
+        );
+    }
+
+
+    private void StartAcademicWarningEnding()
+    {
+        if (IsAcademicWarningEnding)
+            return;
+
+        // 이번 엔딩은 일반 조합형 엔딩이 아님
+        IsAcademicWarningEnding = true;
+
+        // 학사경고 엔딩만 컬렉션 해금
+        // 신규 해금 시 기존 규칙대로 Coin +20
+        UnlockCollectionWithReward(
+            "H_AcademicWarning"
+        );
+
+        // 진행 중인 회차 저장 제거
+        SaveSystem.DeleteSave();
+
+        Time.timeScale = 1f;
+        SetDialogueOpen(false);
+
+        Debug.Log(
+            "[Ending] 학사경고 엔딩 진입 / 누적 결석 4회"
+        );
+
+        SceneTransitionManager.Instance.LoadScene(
+            "EndingScene"
         );
     }
 
@@ -1810,8 +1858,27 @@ public class GameManager : MonoBehaviour
             endingGraduateSchoolUnlocked
                 ? EndingSceneFType.GraduateSchool
                 : EndingSceneFType.None;
+        // =========================================
+        // G : 히든 - 돈미새
+        // =========================================
 
-        Debug.Log(
+        currentEndingSequence.moneyLoverEnding =
+            CurrentPlayer.money >= 500;
+
+
+        // =========================================
+        // I : 히든 - 번아웃
+        // =========================================
+
+        currentEndingSequence.burnoutEnding =
+            CurrentPlayer.maxHealth <= 30 &&
+            CurrentPlayer.money >= 200 &&
+            currentEndingSequence.sceneA == EndingSceneAType.GoodGrade &&
+            currentEndingSequence.sceneB == EndingSceneBType.GoodCampusLife &&
+            currentEndingSequence.sceneD == EndingSceneDType.Unhappy;
+        
+
+            Debug.Log(
             $"[Ending] " +
             $"A={currentEndingSequence.sceneA}, " +
             $"B={currentEndingSequence.sceneB}, " +
@@ -1821,6 +1888,9 @@ public class GameManager : MonoBehaviour
             $"F={currentEndingSequence.sceneF}"
         );
     }
+
+
+
     public bool StartPartTimeQTEMinigame()
     {
         if (CurrentPlayer == null) return false;
@@ -1929,16 +1999,27 @@ public class GameManager : MonoBehaviour
             );
         }
 
-        if (HasAcademicWarning)
-        {
-            UnlockCollectionWithReward(
-                "H_AcademicWarning"
-            );
-        }
+       
         // D : 행복
         UnlockCollectionWithReward(
             $"D_{result.sceneD}"
         );
+
+        // G : 돈미새
+        if (result.moneyLoverEnding)
+        {
+            UnlockCollectionWithReward(
+                "G_MoneyLover"
+            );
+        }
+
+        // I : 번아웃
+        if (result.burnoutEnding)
+        {
+            UnlockCollectionWithReward(
+                "I_Burnout"
+            );
+        }
     }
 
     //세이브
@@ -1996,8 +2077,10 @@ public class GameManager : MonoBehaviour
 
 
         // 장착 캐릭터 및 고유 능력
-        data.activeCharacterId =
-            CurrentPlayer.activeCharacterId;
+        CurrentPlayer.activeCharacterId =
+    string.IsNullOrEmpty(data.activeCharacterId)
+        ? MetaProgressSystem.GetSelectedCharacterId()
+        : data.activeCharacterId;
 
         data.activeCharacterAbility =
             CurrentPlayer.activeCharacterAbility;

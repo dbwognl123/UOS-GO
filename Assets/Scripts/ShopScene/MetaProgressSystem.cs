@@ -143,6 +143,32 @@ public static class MetaProgressSystem
             Save();
     }
 
+
+
+    public static void UnequipCharacter()
+    {
+        // 기본 캐릭터로 변경
+        Data.selectedCharacterId = "DEFAULT";
+
+        // 고유 능력 초기화
+        Data.selectedCharacterAbility =
+            new CharacterAbilityData
+            {
+                exerciseHealthMultiplier = 1f,
+                intelligenceMultiplier = 1f,
+                campusLifeMultiplier = 1f
+            };
+
+        // 시작 스탯 보너스도 초기화
+        Data.selectedCharacterStartBonus =
+            new StartBonusData();
+
+        Save();
+
+        Debug.Log("[Shop] 캐릭터 사용해제 → 기본 캐릭터");
+    }
+
+
     public static void Save()
     {
         if (data == null)
@@ -495,6 +521,7 @@ public static class MetaProgressSystem
 
     // 상품 데이터까지 받아 캐릭터와 고유 능력을 함께 저장
 
+
     public static bool SelectCharacter(
         MetaShopProductData product)
     {
@@ -505,23 +532,26 @@ public static class MetaProgressSystem
         if (!IsCharacterUnlocked(product.productId))
             return false;
 
-        // 캐릭터 ID 저장
+        // 이미 사용 중인 캐릭터를 누르면 사용해제
+        if (Data.selectedCharacterId == product.productId)
+        {
+            UnequipCharacter();
+            return true;
+        }
+
+        // 새로운 캐릭터 선택
         Data.selectedCharacterId = product.productId;
 
-        // 게임 진행 중 획득 배율 저장
         Data.selectedCharacterAbility =
             CopyCharacterAbility(product.characterAbility);
 
-        // 새 게임 시작 시 적용할 초기 스탯 저장
         Data.selectedCharacterStartBonus =
             CopyBonus(product.startBonus);
 
         Save();
 
         Debug.Log(
-            $"[Meta] 캐릭터 선택: {product.productId}, " +
-            $"시작 최대체력 보너스: " +
-            $"{Data.selectedCharacterStartBonus.maxHealth}"
+            $"[Meta] 캐릭터 선택: {product.productId}"
         );
 
         return true;

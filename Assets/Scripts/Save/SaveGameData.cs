@@ -28,6 +28,8 @@ public class SaveGameData
     public bool hasGirlfriend;
     public int romanceAffection;
 
+  
+
     // =========================
     // 학점
     // =========================
@@ -91,7 +93,7 @@ public class SaveGameData
 
 
     // 이번 회차의 캐릭터
-    public string activeCharacterId = "DEFAULT";
+    public string activeCharacterId;
 
     public CharacterAbilityData activeCharacterAbility =
         new CharacterAbilityData();

@@ -3153,6 +3153,7 @@ GameObject:
   - component: {fileID: 729550987}
   - component: {fileID: 729550986}
   - component: {fileID: 729550991}
+  - component: {fileID: 729550992}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -3168,7 +3169,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 729550985}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3351,6 +3352,22 @@ MonoBehaviour:
   horizontalSpacing: 0.45
   verticalSpacing: 0.2
   comboResetTime: 0.15
+--- !u!114 &729550992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729550985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56c7893f0e8d00141ad7588af9c3e73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterVisual
+  animator: {fileID: 204161328}
+  honorStudentOverride: {fileID: 22100000, guid: 9b365010d5d3be34c86e2d7b0ccb3d20, type: 2}
+  athleteOverride: {fileID: 22100000, guid: ec704b46d60dd7348b9cfb9f1d53e28d, type: 2}
+  perfectStudentOverride: {fileID: 22100000, guid: 0fec874a9feb634418dbe932956de32a, type: 2}
 --- !u!1 &776912287
 GameObject:
   m_ObjectHideFlags: 0
