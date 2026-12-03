@@ -1479,6 +1479,24 @@ MonoBehaviour:
       \uC870\uAC74\uC744 \uB2EC\uC131\uD55C\uB2E4."
     thumbnail: {fileID: 5382340491724001517, guid: 5adb9302f665be244bb7bde40bfafa58, type: 3}
     detailImage: {fileID: 8189139302705092968, guid: 98e8cf7baffc1dc44bb1f478042d8177, type: 3}
+  - endingKey: H_AcademicWarning
+    title: "\uD559\uC0AC\uACBD\uACE0..."
+    unlockCondition: "\uD55C \uD559\uAE30\uC5D0 4\uD68C\uC774\uC0C1 \uACB0\uC11D\uC744
+      \uD558\uBA74 \uC548\uB418\uB294\uAD6C\uB098..."
+    thumbnail: {fileID: 5709341872385726240, guid: 9c0a5534e33dd7342a00e093c58ad35e, type: 3}
+    detailImage: {fileID: 5709341872385726240, guid: 9c0a5534e33dd7342a00e093c58ad35e, type: 3}
+  - endingKey: G-MoneyLover
+    title: "\uB3C8\uBBF8\uC0C8"
+    unlockCondition: "\uAC8C\uC784 \uC885\uB8CC \uC2DC \uBCF4\uC720 \uAE08\uC561
+      500\uC6D0 \uC774\uC0C1"
+    thumbnail: {fileID: 3904755743843093816, guid: 3c5c63c018a739044b58c4f1cff3c7e7, type: 3}
+    detailImage: {fileID: 1409786355098905780, guid: 86c47aeb80ef0cf47a2300b321882a59, type: 3}
+  - endingKey: I_Burnout
+    title: "\uBC88\uC544\uC6C3"
+    unlockCondition: "\uCD5C\uB300\uCCB4\uB825 30 \uC774\uD558, \uC131\uC801 \uC6B0\uC218,
+      \uD559\uAD50\uC0DD\uD65C \uC6B0\uC218, \uBD88\uD589"
+    thumbnail: {fileID: -2286940274361107121, guid: aad743a6ea00dc24ba3a762e65271d32, type: 3}
+    detailImage: {fileID: 8797373377376222266, guid: 18ee8eba3e5a07842a2a9876ab7b31a7, type: 3}
   detailPanel: {fileID: 1262237556}
   detailImage: {fileID: 1469771053}
   detailTitle: {fileID: 1604741175}

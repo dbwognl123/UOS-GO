@@ -85,13 +85,5 @@ public class CollectionSceneController : MonoBehaviour
             "MainScene"
         );
     }
-#if UNITY_EDITOR
-    [ContextMenu("Debug Unlock GoodGrade")]
-    private void DebugUnlockGoodGrade()
-    {
-        EndingCollectionSave.Unlock("A_GoodGrade");
 
-        Debug.Log("[Collection Test] A_GoodGrade 해금");
-    }
-#endif
 }

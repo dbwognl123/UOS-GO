@@ -70,46 +70,6 @@ public static class EndingCollectionSave
         PlayerPrefs.Save();
     }
 
-#if UNITY_EDITOR
-    public static void DebugResetAll()
-    {
-        string[] allKeys =
-        {
-            "A_GoodGrade",
-            "A_NormalGrade",
-            "A_BadGrade",
 
-            "B_GoodCampusLife",
-            "B_NormalCampusLife",
-            "B_BadCampusLife",
 
-            "C_NoGirlfriend",
-            "C_HasGirlfriend",
-
-            "D_Happy",
-            "D_Unhappy",
-
-            "E_BestFriend",
-
-            "F_GraduateSchool"
-        };
-
-        foreach (string key in allKeys)
-        {
-            PlayerPrefs.DeleteKey(
-                UnlockPrefix + key
-            );
-
-            PlayerPrefs.DeleteKey(
-                NewPrefix + key
-            );
-        }
-
-        PlayerPrefs.Save();
-
-        Debug.Log(
-            "[Collection] 모든 엔딩 컬렉션 초기화"
-        );
-    }
-#endif
 }

@@ -2132,8 +2132,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 80, y: 80}
+  m_AnchoredPosition: {x: -15, y: -65}
+  m_SizeDelta: {x: 159.487, y: 149.551}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &1909799959
 MonoBehaviour:
@@ -2211,7 +2211,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3004832176787145329, guid: 73c1010dc41b72740927ee2845cac7f0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 73c1010dc41b72740927ee2845cac7f0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2773,12 +2773,16 @@ MonoBehaviour:
   vendingItemCost: 10
   energyDrinkDrainMultiplier: 0.5
   memoryBreadRequiredIntReduction: 20
+  workoutCost: 10
   regularEarned: 0
   regularPossible: 0
   midtermScore: 0
   finalScore: 0
+  absenceCount: 0
+  lastAbsenceWeek: 0
   meetingSceneScheduled: 0
   femaleFriendCount: 0
+  perfectMeetingSuccessCount: 0
   romanceNpc1Unlocked: 0
   professorCurrentStage: 2
   professorStageCap: 99
@@ -2790,6 +2794,18 @@ MonoBehaviour:
   usedSchoolFacilityToday: 0
   endingACutUnlocked: 0
   endingGraduateSchoolUnlocked: 0
+  totalFestivalBoothCount: 4
+  hasFestivalDatePromise: 0
+  festivalDateStarted: 0
+  festivalDateFinished: 0
+  festivalDateEndedByLowHealth: 0
+  festivalDateEnding: 0
+  festivalDatePhase: 0
+  targetFestivalBoothType: 0
+  targetFestivalFoodType: 0
+  visitedTargetBoothCount: 0
+  talkedToRomanceThisWeek: 0
+  finalConfessionResolved: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

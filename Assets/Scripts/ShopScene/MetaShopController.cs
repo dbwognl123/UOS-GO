@@ -29,7 +29,7 @@ public class MetaShopController : MonoBehaviour
     [Header("Button Sprites")]
     [SerializeField] private Sprite buyButtonSprite;
     [SerializeField] private Sprite characterEquipSprite;
-    [SerializeField] private Sprite characterEquippedSprite;
+    [SerializeField] private Sprite characterUnequipSprite;
     [SerializeField] private Sprite consumableUseSprite;
     [SerializeField] private Sprite consumableUsingSprite;
 
@@ -148,28 +148,47 @@ public class MetaShopController : MonoBehaviour
         bool success = false;
         string message = "";
 
+
         if (selectedProduct.category == ShopCategory.Character)
         {
             if (MetaProgressSystem.IsCharacterUnlocked(id))
             {
-                success = MetaProgressSystem.SelectCharacter(
-    selectedProduct
-);
+                bool isEquipped =
+                    MetaProgressSystem.GetSelectedCharacterId() == id;
 
-                message = success
-                    ? "캐릭터를 착용했습니다."
-                    : "착용할 수 없습니다.";
+                if (isEquipped)
+                {
+                    // 사용 중인 캐릭터를 해제하고 기본 캐릭터 사용
+                    MetaProgressSystem.UnequipCharacter();
+
+                    success = true;
+                    message = "캐릭터 사용을 해제했습니다.";
+                }
+                else
+                {
+                    // 구매한 캐릭터 선택
+                    success = MetaProgressSystem.SelectCharacter(
+                        selectedProduct
+                    );
+
+                    message = success
+                        ? "캐릭터를 착용했습니다."
+                        : "착용할 수 없습니다.";
+                }
             }
             else
             {
+                // 미구매 캐릭터 구매
                 success = MetaProgressSystem.BuyCharacter(
-                    id, selectedProduct.price);
+                    id, selectedProduct.price
+                );
 
                 message = success
                     ? "캐릭터를 구매했습니다."
                     : "Coin이 부족합니다.";
             }
         }
+
         else if (selectedProduct.category == ShopCategory.Consumable)
         {
             if (MetaProgressSystem.HasConsumable(id))
@@ -229,6 +248,7 @@ public class MetaShopController : MonoBehaviour
 
         string ownedMessage = "미보유";
 
+
         if (selectedProduct.category == ShopCategory.Character)
         {
             bool unlocked =
@@ -239,16 +259,20 @@ public class MetaShopController : MonoBehaviour
 
             if (selected)
             {
-                targetSprite = characterEquippedSprite;
-                ownedMessage = "착용 중 (영구 보유)";
-                canClick = false;
+                // 사용 중 → 사용해제 버튼 표시
+                targetSprite = characterUnequipSprite;
+                ownedMessage = "사용 중 (영구 보유)";
+                canClick = true;
             }
             else if (unlocked)
             {
+                // 구매 완료 → 사용 버튼 표시
                 targetSprite = characterEquipSprite;
                 ownedMessage = "보유 중";
+                canClick = true;
             }
-        }
+
+    }
         else if (selectedProduct.category == ShopCategory.Consumable)
         {
             int count =

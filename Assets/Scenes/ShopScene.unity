@@ -1564,7 +1564,7 @@ MonoBehaviour:
   - productId: "\uC6B4\uB3D9\uBD80"
     category: 0
     productName: "\uC6B4\uB3D9\uBD80"
-    description: "\uC6B4\uB3D9 \uC2DC \uD6A8\uACFC\uB97C \uB354 \uC5BB\uB294\uB2E4."
+    description: "\uC2A4\uD3EC\uCE20 \uACFC\uD559\uBD80 \uD559\uC0DD"
     productImage: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
     price: 60
     startBonus:
@@ -1584,7 +1584,7 @@ MonoBehaviour:
   - productId: "\uC6B0\uB4F1\uC0DD"
     category: 0
     productName: "\uC6B0\uB4F1\uC0DD"
-    description: "\uACF5\uBD80\uB97C \uC798 \uD558\uB294 \uCE90\uB9AD\uD130"
+    description: "\uACF5\uBD80\uB97C \uC798\uD558\uB294 \uACFC\uD0D1"
     productImage: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
     price: 60
     startBonus:
@@ -1604,9 +1604,10 @@ MonoBehaviour:
   - productId: "\uC5C4\uCE5C\uC544"
     category: 0
     productName: "\uC5C4\uCE5C\uC544"
-    description: "\uBB50\uB4E0 \uC798 \uD558\uB294 \uC5C4\uCE5C\uC544"
+    description: "\uACFC\uB300\uB85C\uC11C \uC721\uAC01\uD615 \uB9D0\uADF8\uB300\uB85C
+      \uC5C4\uCE5C\uC544 "
     productImage: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
-    price: 100
+    price: 120
     startBonus:
       money: 50
       intelligence: 20
@@ -1716,9 +1717,9 @@ MonoBehaviour:
   buyButtonImage: {fileID: 1279534149}
   buyButtonSprite: {fileID: 21300000, guid: 8ab468e56c0e81140a0ca5d6db8f129d, type: 3}
   characterEquipSprite: {fileID: 1210910979328717352, guid: 6e79f7cb233515541b29465f327bd354, type: 3}
-  characterEquippedSprite: {fileID: -7653758881444682028, guid: fcbc9ee6d4752f444a42126e23366fd3, type: 3}
+  characterUnequipSprite: {fileID: 21300000, guid: fcbc9ee6d4752f444a42126e23366fd3, type: 3}
   consumableUseSprite: {fileID: 1210910979328717352, guid: 6e79f7cb233515541b29465f327bd354, type: 3}
-  consumableUsingSprite: {fileID: -7653758881444682028, guid: fcbc9ee6d4752f444a42126e23366fd3, type: 3}
+  consumableUsingSprite: {fileID: 21300000, guid: fcbc9ee6d4752f444a42126e23366fd3, type: 3}
 --- !u!4 &1077437203
 Transform:
   m_ObjectHideFlags: 0
@@ -2499,7 +2500,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00036621094}
+  m_AnchoredPosition: {x: 0, y: 0.00048828125}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1637171331

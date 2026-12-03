@@ -304,20 +304,7 @@ public class MorningSceneUI : MonoBehaviour
 
         restChosen = true;
 
-        // 최대체력 +20 (캐릭터 배율 미적용)
-        gm.AddMaxHealth(20);
-
-        // 행복 +10
-        gm.AddHappiness(10);
-
-        Debug.Log(
-            $"[Morning] 휴식 완료! " +
-            $"최대체력: {gm.CurrentPlayer.maxHealth}, " +
-            $"행복: {gm.CurrentPlayer.happiness}"
-        );
-
-        // 변경된 스탯 저장
-        gm.SaveGame();
+        
 
         // 저녁으로 이동
         gm.SkipSchool();

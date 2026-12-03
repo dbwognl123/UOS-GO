@@ -31,49 +31,53 @@ public class EndingSceneController : MonoBehaviour
         StartCoroutine(PlayEndingSequence());
     }
 
+
+
     private void BuildRuntimeSlides()
     {
         runtimeSlides.Clear();
 
-        if (GameManager.Instance == null ||
-            GameManager.Instance.currentEndingSequence == null)
+        GameManager gm = GameManager.Instance;
+
+        if (gm == null)
+            return;
+
+        // 학사경고는 단독 엔딩
+        if (gm.IsAcademicWarningEnding)
         {
+            AddSlide("H_AcademicWarning");
             return;
         }
 
+        if (gm.currentEndingSequence == null)
+            return;
+
         EndingSequenceResult result =
-            GameManager.Instance.currentEndingSequence;
+            gm.currentEndingSequence;
 
-        // A : 성적
+        // 일반 엔딩
         AddSlide($"A_{result.sceneA}");
-
-        // B : 학교생활
         AddSlide($"B_{result.sceneB}");
-
-        // C : 여자친구
         AddSlide($"C_{result.sceneC}");
-
-        // E : 히든 - 찐친
-        if (result.sceneE != EndingSceneEType.None)
-        {
-            AddSlide($"E_{result.sceneE}");
-        }
-
-        // F : 히든 - 대학원
-        if (result.sceneF != EndingSceneFType.None)
-        {
-            AddSlide($"F_{result.sceneF}");
-        }
-
-        // 결석 4회 이상이면 학사경고 히든 엔딩 추가
-        if (GameManager.Instance.HasAcademicWarning)
-        {
-            AddSlide("H_AcademicWarning");
-        }
-        // D : 행복
-        // 항상 마지막에 재생
         AddSlide($"D_{result.sceneD}");
+
+        // 기존 히든 엔딩
+        if (result.sceneE != EndingSceneEType.None)
+            AddSlide($"E_{result.sceneE}");
+
+        if (result.sceneF != EndingSceneFType.None)
+            AddSlide($"F_{result.sceneF}");
+
+        // 신규 히든 엔딩: 돈미새
+        if (result.moneyLoverEnding)
+            AddSlide("G_MoneyLover");
+
+        // 신규 히든 엔딩: 번아웃
+        if (result.burnoutEnding)
+            AddSlide("I_Burnout");
     }
+
+
     private void AddSlide(string key)
     {
         for (int i = 0; i < slideDatabase.Length; i++)
@@ -110,6 +114,22 @@ public class EndingSceneController : MonoBehaviour
                 yield return StartCoroutine(Fade(0f, 1f));
                 yield return new WaitForSeconds(blackHoldTime);
             }
+        }
+
+        // 학사경고 엔딩은 장면 하나를 보여준 뒤
+        // 자동으로 다음 회차 시작
+        if (GameManager.Instance != null &&
+            GameManager.Instance.IsAcademicWarningEnding)
+        {
+            yield return new WaitForSeconds(1f);
+
+            // 검은 화면으로 전환
+            yield return StartCoroutine(Fade(0f, 1f));
+
+            // 결석 횟수와 스탯 초기화 후 새 게임
+            GameManager.Instance.StartNewGame();
+
+            yield break;
         }
 
         yield return StartCoroutine(Fade(0f, 0.35f));
