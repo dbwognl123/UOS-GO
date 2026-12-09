@@ -49,7 +49,7 @@ MonoBehaviour:
     failLine: 
     successMoneyDelta: 0
     successAppearanceDelta: 0
-    successCampusLifeDelta: 30
+    successCampusLifeDelta: 50
     successIntelligenceDelta: -10
     successGradeDelta: 0
     successHappinessDelta: 0
