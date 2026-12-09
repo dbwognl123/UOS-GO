@@ -20,7 +20,7 @@ MonoBehaviour:
     \uAC08\uB798?"
   stageIndex: 3
   minAppearanceToAppear: 10
-  minCampusLifeToAppear: 100
+  minCampusLifeToAppear: 150
   minIntelligenceToAppear: 0
   minMoneyToAppear: 0
   requireNoGirlfriend: 0

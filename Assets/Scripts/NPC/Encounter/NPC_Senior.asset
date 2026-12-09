@@ -55,7 +55,7 @@ MonoBehaviour:
     successIntelligenceDelta: 0
     successGradeDelta: 0
     successHappinessDelta: 10
-    successMaxHealthDelta: 5
+    successMaxHealthDelta: 0
     successSetGirlfriend: 0
     successScheduleMeetingScene: 0
     successRetireNpcType: 0
@@ -109,13 +109,13 @@ MonoBehaviour:
     successMoneyDelta: 0
     successAppearanceDelta: 0
     successCampusLifeDelta: 10
-    successIntelligenceDelta: 20
+    successIntelligenceDelta: 30
     successGradeDelta: 0
     successHappinessDelta: 5
     successMaxHealthDelta: 0
     successSetGirlfriend: 0
     successScheduleMeetingScene: 0
-    successRetireNpcType: 0
+    successRetireNpcType: 1
     successUnlockRomanceNpc1: 0
     failMoneyDelta: 0
     failAppearanceDelta: 0
