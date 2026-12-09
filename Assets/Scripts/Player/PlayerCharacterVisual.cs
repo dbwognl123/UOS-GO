@@ -25,16 +25,28 @@ public class PlayerCharacterVisual : MonoBehaviour
     private void ApplyCharacterVisual()
     {
         if (animator == null)
+        {
+            Debug.LogError("[PlayerVisual] Animator를 찾을 수 없습니다.");
             return;
-
-        string characterId = "DEFAULT";
+        }
 
         GameManager gm = GameManager.Instance;
 
-        if (gm != null && gm.CurrentPlayer != null)
+        if (gm == null)
         {
-            characterId = gm.CurrentPlayer.activeCharacterId;
+            Debug.LogError("[PlayerVisual] GameManager가 없습니다.");
+            return;
         }
+
+        if (gm.CurrentPlayer == null)
+        {
+            Debug.LogError("[PlayerVisual] CurrentPlayer가 없습니다.");
+            return;
+        }
+
+        string characterId = gm.CurrentPlayer.activeCharacterId;
+
+        Debug.Log($"[PlayerVisual] 적용할 캐릭터 ID: {characterId}");
 
         AnimatorOverrideController selectedOverride = null;
 
@@ -53,18 +65,29 @@ public class PlayerCharacterVisual : MonoBehaviour
                 break;
 
             case "DEFAULT":
+            case null:
+            case "":
+                break;
+
             default:
-                // 기본 캐릭터는 기존 Animator 그대로 사용
+                Debug.LogWarning(
+                    $"[PlayerVisual] 등록되지 않은 캐릭터 ID: {characterId}"
+                );
                 break;
         }
 
         if (selectedOverride != null)
         {
             animator.runtimeAnimatorController = selectedOverride;
-        }
 
-        Debug.Log(
-            $"[PlayerVisual] Character ID: {characterId}"
-        );
+            Debug.Log("[PlayerVisual] 캐릭터 애니메이션 적용 완료");
+        }
+        else if (characterId != "DEFAULT" &&
+                 !string.IsNullOrEmpty(characterId))
+        {
+            Debug.LogError(
+                "[PlayerVisual] 해당 캐릭터의 Override Controller가 연결되지 않았습니다."
+            );
+        }
     }
 }

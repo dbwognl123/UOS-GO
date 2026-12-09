@@ -148,7 +148,7 @@ public class MetaShopController : MonoBehaviour
         bool success = false;
         string message = "";
 
-
+       
         if (selectedProduct.category == ShopCategory.Character)
         {
             if (MetaProgressSystem.IsCharacterUnlocked(id))

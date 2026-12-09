@@ -301,6 +301,7 @@ public class GameManager : MonoBehaviour
 
     public void StartNewGame()
     {
+     
         CurrentWeek = 1;
         CurrentSchoolEntry = SchoolEntryType.None;
         StudiedToday = false;
@@ -2076,11 +2077,10 @@ public class GameManager : MonoBehaviour
             CurrentPlayer.romanceAffection;
 
 
-        // 장착 캐릭터 및 고유 능력
-        CurrentPlayer.activeCharacterId =
-    string.IsNullOrEmpty(data.activeCharacterId)
-        ? MetaProgressSystem.GetSelectedCharacterId()
-        : data.activeCharacterId;
+       
+        // 장착 캐릭터 및 고유 능력 저장
+        data.activeCharacterId =
+            CurrentPlayer.activeCharacterId;
 
         data.activeCharacterAbility =
             CurrentPlayer.activeCharacterAbility;
@@ -2286,9 +2286,9 @@ public class GameManager : MonoBehaviour
 
         // 해당 회차에 선택했던 캐릭터 복구
         CurrentPlayer.activeCharacterId =
-            string.IsNullOrEmpty(data.activeCharacterId)
-                ? "DEFAULT"
-                : data.activeCharacterId;
+    string.IsNullOrEmpty(data.activeCharacterId)
+        ? MetaProgressSystem.GetSelectedCharacterId()
+        : data.activeCharacterId;
 
         CurrentPlayer.activeCharacterAbility =
             data.activeCharacterAbility
