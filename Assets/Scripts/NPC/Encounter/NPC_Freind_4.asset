@@ -15,7 +15,8 @@ MonoBehaviour:
   encounterId: friend4
   npcType: 2
   npcName: A
-  portrait: {fileID: -844843656257694532, guid: d41a44346ecf4a042912575a9f719857, type: 3}
+  portrait: {fileID: 9033130954255262074, guid: 5ee883e3b99cc6241ae3a7c034bf9d50, type: 3}
+  worldSprite: {fileID: -7497380139104854833, guid: 747d7f41a0502534c81bda86d95b602b, type: 3}
   openingLine: "\uC774\uBC88 \uBC29\uD559\uC5D0 \uD574\uC678\uC5EC\uD589 \uAC19\uC774
     \uAC08\uB798?"
   stageIndex: 1

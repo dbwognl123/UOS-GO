@@ -543,7 +543,7 @@ Transform:
   m_GameObject: {fileID: 15640463}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 121.2, y: 54.5, z: 0}
+  m_LocalPosition: {x: 125.58, y: 53.55, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1210,6 +1210,75 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &76900055
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 76900056}
+  - component: {fileID: 76900057}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &76900056
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76900055}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1350185139}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &76900057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76900055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 702826935}
+  noneWeight: 30
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 30
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 0
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 30
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 30
 --- !u!1 &82148335
 GameObject:
   m_ObjectHideFlags: 0
@@ -1472,7 +1541,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &96204993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1655,97 +1727,16 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &127337350
+--- !u!1 &127337350 stripped
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 630642895819511601, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+  m_PrefabInstance: {fileID: 5809464532626486056}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 127337351}
-  - component: {fileID: 127337352}
-  m_Layer: 0
-  m_Name: "E\uD0A4_0"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &127337351
+--- !u!4 &127337351 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+  m_PrefabInstance: {fileID: 5809464532626486056}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 127337350}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.01, y: 1.01, z: 0}
-  m_LocalScale: {x: 0.35216674, y: 0.34861484, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 295149894}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &127337352
-SpriteRenderer:
-  serializedVersion: 2
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 127337350}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1111339585
-  m_SortingLayer: 1
-  m_SortingOrder: 15
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: -7346429452552471501, guid: f7b73f2e299e5be409c62282c8c16544, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.64, y: 2.81}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
 --- !u!1 &129407769
 GameObject:
   m_ObjectHideFlags: 0
@@ -1946,6 +1937,97 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FestivalFoodTruck
   foodType: 3
   interactKey: 101
+--- !u!1 &140755249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 140755251}
+  - component: {fileID: 140755250}
+  m_Layer: 0
+  m_Name: "\uC5EC\uCE5C_0"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &140755250
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140755249}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -1115848411697455271, guid: 48a06d421baa7144a9c872a01e1bdf92, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1.515}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &140755251
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140755249}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 79.416664, y: -25.96211, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &144523714
 GameObject:
   m_ObjectHideFlags: 0
@@ -2223,7 +2305,7 @@ Transform:
   m_GameObject: {fileID: 150366679}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -112130,7 +112212,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &176397092
 GameObject:
   m_ObjectHideFlags: 0
@@ -112761,7 +112846,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &223492411
 GameObject:
   m_ObjectHideFlags: 0
@@ -112888,7 +112976,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!61 &224404972
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -126147,6 +126238,38 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!1 &250357846
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 250357847}
+  m_Layer: 0
+  m_Name: NPC_Zone (21)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &250357847
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250357846}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 55.99, y: 31.98, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1632645756}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &259624221
 GameObject:
   m_ObjectHideFlags: 0
@@ -136054,6 +136177,7 @@ GameObject:
   - component: {fileID: 295149889}
   - component: {fileID: 295149895}
   - component: {fileID: 295149896}
+  - component: {fileID: 295149897}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -136284,6 +136408,19 @@ MonoBehaviour:
   honorStudentOverride: {fileID: 22100000, guid: 9b365010d5d3be34c86e2d7b0ccb3d20, type: 2}
   athleteOverride: {fileID: 22100000, guid: ec704b46d60dd7348b9cfb9f1d53e28d, type: 2}
   perfectStudentOverride: {fileID: 22100000, guid: 0fec874a9feb634418dbe932956de32a, type: 2}
+--- !u!114 &295149897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 295149888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db469ca7afe9302479c651c492790886, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractionPrompt
+  ePrompt: {fileID: 127337350}
 --- !u!1 &304172210
 GameObject:
   m_ObjectHideFlags: 0
@@ -136576,7 +136713,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &324895432
 GameObject:
   m_ObjectHideFlags: 0
@@ -136810,7 +136950,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &369042781
 GameObject:
   m_ObjectHideFlags: 0
@@ -137074,7 +137217,7 @@ Transform:
   m_GameObject: {fileID: 387445734}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 95.74, y: 22.44, z: 0}
+  m_LocalPosition: {x: 92.37, y: 17.89, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -137396,7 +137539,7 @@ Transform:
   m_GameObject: {fileID: 422383129}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.16, y: -7.19, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -137740,7 +137883,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!61 &447432222
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -138393,7 +138539,42 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
+--- !u!1 &535159100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 535159101}
+  m_Layer: 0
+  m_Name: NPC_Zone (18)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &535159101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535159100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 80.82, y: 8.71, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1279463182}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &541145818
 GameObject:
   m_ObjectHideFlags: 0
@@ -138419,7 +138600,7 @@ Transform:
   m_GameObject: {fileID: 541145818}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 82.11, y: -19.91, z: 0}
+  m_LocalPosition: {x: 79.92, y: -18.62, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -162041,6 +162222,75 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &560701434
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 560701436}
+  - component: {fileID: 560701435}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &560701435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 560701434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 560701436}
+  noneWeight: 100
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 20
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 10
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 20
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 30
+--- !u!4 &560701436
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 560701434}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1929768324}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &590876399
 GameObject:
   m_ObjectHideFlags: 0
@@ -162191,6 +162441,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 592647362}
   m_CullTransparentMesh: 1
+--- !u!1 &604805027
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 604805029}
+  - component: {fileID: 604805028}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &604805028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604805027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 702826935}
+  noneWeight: 50
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 10
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 40
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 10
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 10
+--- !u!4 &604805029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604805027}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 863294914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &609120639
 GameObject:
   m_ObjectHideFlags: 0
@@ -162719,7 +163038,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &697973021
 GameObject:
   m_ObjectHideFlags: 0
@@ -162947,7 +163269,7 @@ Transform:
   m_GameObject: {fileID: 702826934}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -163145,7 +163467,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &731354329
 GameObject:
   m_ObjectHideFlags: 0
@@ -163639,6 +163964,305 @@ MonoBehaviour:
   boothId: date1
   boothType: 1
   interactKey: 101
+--- !u!1 &750005570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 750005571}
+  - component: {fileID: 750005572}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &750005571
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750005570}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2059932042}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &750005572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750005570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 702826935}
+  noneWeight: 10
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 25
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 25
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 25
 --- !u!1 &750949735
 GameObject:
   m_ObjectHideFlags: 0
@@ -163665,7 +164289,7 @@ Transform:
   m_GameObject: {fileID: 750949735}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -163685,7 +164309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
   zoneId: JunggiFront
   spawnPoint: {fileID: 702826935}
-  noneWeight: 10
+  noneWeight: 5
   candidates:
   - npcType: 2
     stageEncounters:
@@ -164325,7 +164949,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 0}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 0}
+  defaultPortrait: {fileID: 0}
+  athletePortrait: {fileID: 0}
+  honorStudentPortrait: {fileID: 0}
+  popularStudentPortrait: {fileID: 0}
 --- !u!1 &835680836
 GameObject:
   m_ObjectHideFlags: 0
@@ -164547,7 +165174,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 0}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 0}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!61 &837804527
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -164685,6 +165315,38 @@ Transform:
   - {fileID: 1960214044}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &863294913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 863294914}
+  m_Layer: 0
+  m_Name: NPC_Zone (23)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &863294914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863294913}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 63.12, y: -11.87, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 604805029}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &863896852
 GameObject:
   m_ObjectHideFlags: 0
@@ -164773,7 +165435,7 @@ Transform:
   m_GameObject: {fileID: 890918574}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 21.8, y: -3.2, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -164793,7 +165455,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
   zoneId: JunggiFront
   spawnPoint: {fileID: 702826935}
-  noneWeight: 50
+  noneWeight: 40
   candidates:
   - npcType: 2
     stageEncounters:
@@ -164815,7 +165477,7 @@ MonoBehaviour:
     stageEncounters:
     - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
     - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
-    weight: 30
+    weight: 0
 --- !u!1 &899477631
 GameObject:
   m_ObjectHideFlags: 0
@@ -164842,7 +165504,7 @@ Transform:
   m_GameObject: {fileID: 899477631}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -165724,7 +166386,7 @@ Transform:
   m_GameObject: {fileID: 981394332}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -166410,7 +167072,79 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
+--- !u!1 &1041437321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1041437322}
+  - component: {fileID: 1041437323}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1041437322
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041437321}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1214797010}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1041437323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041437321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 702826935}
+  noneWeight: 10
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 10
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 0
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 10
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 0
 --- !u!1 &1050189937
 GameObject:
   m_ObjectHideFlags: 0
@@ -166574,7 +167308,7 @@ Transform:
   m_GameObject: {fileID: 1052334854}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -167511,7 +168245,7 @@ Transform:
   m_GameObject: {fileID: 1162886870}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -180544,6 +181278,38 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1174865032
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1174865033}
+  m_Layer: 0
+  m_Name: NPC_Zone (17)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1174865033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174865032}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 129.41, y: 30.62, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1621545372}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1180445574
 GameObject:
   m_ObjectHideFlags: 0
@@ -180746,7 +181512,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &1208129570
 GameObject:
   m_ObjectHideFlags: 0
@@ -180838,6 +181607,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -14.127}
+--- !u!1 &1214797009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1214797010}
+  m_Layer: 0
+  m_Name: NPC_Zone (19)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1214797010
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214797009}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 156.62, y: 44.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1041437322}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1218655297
 GameObject:
   m_ObjectHideFlags: 0
@@ -181221,7 +182022,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &1244761963
 GameObject:
   m_ObjectHideFlags: 0
@@ -181248,7 +182052,7 @@ Transform:
   m_GameObject: {fileID: 1244761963}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -181554,7 +182358,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &1257006590
 GameObject:
   m_ObjectHideFlags: 0
@@ -182030,6 +182837,75 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1 &1279463181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1279463182}
+  - component: {fileID: 1279463183}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1279463182
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279463181}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 535159101}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1279463183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1279463181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 702826935}
+  noneWeight: 75
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 25
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 25
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 25
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 0
 --- !u!1 &1279546586
 GameObject:
   m_ObjectHideFlags: 0
@@ -182290,7 +183166,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &1294112622
 GameObject:
   m_ObjectHideFlags: 0
@@ -182395,6 +183274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FestivalColliderController
   structureCollider: {fileID: 235081646}
+  structureRenderer: {fileID: 235081643}
 --- !u!1 &1294560996
 GameObject:
   m_ObjectHideFlags: 0
@@ -183048,6 +183928,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1350185138
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1350185139}
+  m_Layer: 0
+  m_Name: NPC_Zone (20)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1350185139
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350185138}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 159.38, y: 17.62, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 76900056}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1358683727
 GameObject:
   m_ObjectHideFlags: 0
@@ -183451,7 +184363,7 @@ Transform:
   m_GameObject: {fileID: 1391650808}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 105.2, y: -7.7, z: 0}
+  m_LocalPosition: {x: 105.2, y: -7.42, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -183763,7 +184675,7 @@ Transform:
   m_GameObject: {fileID: 1425648261}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -184075,7 +184987,7 @@ Transform:
   m_GameObject: {fileID: 1467317648}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16.06, y: -5.75, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -184273,7 +185185,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &1474237408
 GameObject:
   m_ObjectHideFlags: 0
@@ -185411,6 +186326,17 @@ MonoBehaviour:
   - {fileID: 422383131}
   - {fileID: 1162886872}
   - {fileID: 150366680}
+  - {fileID: 750949737}
+  - {fileID: 1052334856}
+  - {fileID: 1981507516}
+  - {fileID: 750005572}
+  - {fileID: 1621545373}
+  - {fileID: 1279463183}
+  - {fileID: 1041437323}
+  - {fileID: 76900057}
+  - {fileID: 1632645755}
+  - {fileID: 560701435}
+  - {fileID: 604805028}
   npcPrefab: {fileID: 6010033134341945550, guid: 1e8eb9010aaff4c469856660a84f1428, type: 3}
 --- !u!4 &1586314737
 Transform:
@@ -185901,6 +186827,75 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 10.69377, y: 7.041462}
   m_EdgeRadius: 0
+--- !u!1 &1621545371
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1621545372}
+  - component: {fileID: 1621545373}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1621545372
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621545371}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1174865033}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1621545373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1621545371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 702826935}
+  noneWeight: 40
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 20
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 10
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 10
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 0
 --- !u!1 &1628053967
 GameObject:
   m_ObjectHideFlags: 0
@@ -186072,6 +187067,75 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 7.8302917, y: 4.375395}
   m_EdgeRadius: 0
+--- !u!1 &1632645754
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1632645756}
+  - component: {fileID: 1632645755}
+  m_Layer: 0
+  m_Name: NPCSpawnZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1632645755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632645754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44cde591f51a660419fa20efe3dc16b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCSpawnZone
+  zoneId: JunggiFront
+  spawnPoint: {fileID: 702826935}
+  noneWeight: 40
+  candidates:
+  - npcType: 2
+    stageEncounters:
+    - {fileID: 11400000, guid: db1bfb2dccf33f34fb22f4226c00582d, type: 2}
+    - {fileID: 11400000, guid: 655613a2fb1c37948be7bff17393df06, type: 2}
+    - {fileID: 11400000, guid: fbab848141b659b4c884d29d37570ea7, type: 2}
+    - {fileID: 11400000, guid: 3e354daee55f80d4fb27fea8ac431eec, type: 2}
+    weight: 30
+  - npcType: 0
+    stageEncounters:
+    - {fileID: 11400000, guid: 727691a00e1ce2243b1c9a1a0cea370f, type: 2}
+    - {fileID: 11400000, guid: b38ff8d3ee80bfe4c87fec8722a544ef, type: 2}
+    weight: 10
+  - npcType: 1
+    stageEncounters:
+    - {fileID: 11400000, guid: 174b6277d9c03d34484a5db737b6d99e, type: 2}
+    weight: 10
+  - npcType: 3
+    stageEncounters:
+    - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
+    - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
+    weight: 30
+--- !u!4 &1632645756
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632645754}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 250357847}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1646426320
 GameObject:
   m_ObjectHideFlags: 0
@@ -186227,7 +187291,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &1677729418
 GameObject:
   m_ObjectHideFlags: 0
@@ -186383,7 +187450,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 0}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 0}
+  defaultPortrait: {fileID: 0}
+  athletePortrait: {fileID: 0}
+  honorStudentPortrait: {fileID: 0}
+  popularStudentPortrait: {fileID: 0}
 --- !u!1 &1697228976
 GameObject:
   m_ObjectHideFlags: 0
@@ -186917,7 +187987,7 @@ Transform:
   m_GameObject: {fileID: 1713127972}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 153.2, y: 18.8, z: 0}
+  m_LocalPosition: {x: 152.25, y: 31.27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -187690,7 +188760,7 @@ Transform:
   m_GameObject: {fileID: 1791637649}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 118.3, y: 34.1, z: 0}
+  m_LocalPosition: {x: 119.31, y: 36.01, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -187723,7 +188793,7 @@ Transform:
   m_GameObject: {fileID: 1809475332}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -187955,7 +189025,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!61 &1827222284
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -188455,7 +189528,7 @@ Transform:
   m_GameObject: {fileID: 1865405750}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 67, y: -21.3, z: 0}
+  m_LocalPosition: {x: 57.22, y: -27.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -188809,6 +189882,38 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1929768323
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1929768324}
+  m_Layer: 0
+  m_Name: NPC_Zone (22)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1929768324
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929768323}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 105.41, y: 23.34, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 560701436}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1933358248
 GameObject:
   m_ObjectHideFlags: 0
@@ -189106,7 +190211,7 @@ Transform:
   m_GameObject: {fileID: 1960214043}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -189405,7 +190510,7 @@ Transform:
   m_GameObject: {fileID: 1961971286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.34, y: 6.08, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -189447,7 +190552,7 @@ MonoBehaviour:
     stageEncounters:
     - {fileID: 11400000, guid: bc273ef8a21def84e93da5ba8e38687c, type: 2}
     - {fileID: 11400000, guid: 1d97081b7e51cd14ab16fecdbfa37dde, type: 2}
-    weight: 10
+    weight: 30
 --- !u!1 &1981507514
 GameObject:
   m_ObjectHideFlags: 0
@@ -189474,7 +190579,7 @@ Transform:
   m_GameObject: {fileID: 1981507514}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.79, y: -0.79, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -189672,7 +190777,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &1997363772
 GameObject:
   m_ObjectHideFlags: 0
@@ -189906,7 +191014,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &2004151370
 GameObject:
   m_ObjectHideFlags: 0
@@ -190395,7 +191506,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!1 &2020319744
 GameObject:
   m_ObjectHideFlags: 0
@@ -190801,6 +191915,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2052533745}
   m_CullTransparentMesh: 1
+--- !u!1 &2059932041
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2059932042}
+  m_Layer: 0
+  m_Name: NPC_Zone (16)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2059932042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2059932041}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 126.57, y: 31.42, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 750005571}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2062205767
 GameObject:
   m_ObjectHideFlags: 0
@@ -190851,7 +191997,10 @@ MonoBehaviour:
   interactKey: 101
   interactHint: {fileID: 127337350}
   speakerName: "\uB098"
-  speakerPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  defaultPortrait: {fileID: 1137847416843468741, guid: c5ab2c163874c97459dbca37c9ed34db, type: 3}
+  athletePortrait: {fileID: 21300000, guid: 29e473984d4f7a64ca759364b3bb36f1, type: 3}
+  honorStudentPortrait: {fileID: 21300000, guid: d07c9bac5bcbef640a8076cd76da5174, type: 3}
+  popularStudentPortrait: {fileID: 21300000, guid: ef0efc1b092033249b33539f4a5074b2, type: 3}
 --- !u!61 &2062205770
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -191818,13 +192967,70 @@ Transform:
   m_GameObject: {fileID: 2120587357}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 56.2, y: 5.5, z: 0}
+  m_LocalPosition: {x: 57.38, y: 5.84, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 422383130}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &5809464532626486056
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 295149894}
+    m_Modifications:
+    - target: {fileID: 630642895819511601, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_Name
+      value: "E\uD0A4_0"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8335749240156757354, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4a8dbebbd4cb1da45ab2c86aa457a2f0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -191860,6 +193066,14 @@ SceneRoots:
   - {fileID: 1713127973}
   - {fileID: 1391650809}
   - {fileID: 15640464}
+  - {fileID: 2059932042}
+  - {fileID: 1174865033}
+  - {fileID: 535159101}
+  - {fileID: 1214797010}
+  - {fileID: 1350185139}
+  - {fileID: 250357847}
+  - {fileID: 1929768324}
+  - {fileID: 863294914}
   - {fileID: 1586314737}
   - {fileID: 731453292}
   - {fileID: 1843265442}
@@ -191873,3 +193087,4 @@ SceneRoots:
   - {fileID: 1768473853}
   - {fileID: 1011600610}
   - {fileID: 1208129572}
+  - {fileID: 140755251}

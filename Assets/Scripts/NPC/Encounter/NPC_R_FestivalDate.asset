@@ -16,6 +16,7 @@ MonoBehaviour:
   npcType: 3
   npcName: G
   portrait: {fileID: 4356588906812027909, guid: 4d4c9b4916a77b84797be8230a8ce150, type: 3}
+  worldSprite: {fileID: -1115848411697455271, guid: 48a06d421baa7144a9c872a01e1bdf92, type: 3}
   openingLine: "\uC218\uC5C5 \uB05D\uB0AC\uC5B4? "
   stageIndex: 1
   minAppearanceToAppear: 0
@@ -82,3 +83,6 @@ MonoBehaviour:
     romanceMaxChance: 0
     successSetFestivalDatePromise: 0
     successStartFestivalDate: 1
+    isFinalConfession: 0
+    isFinalConfessionDecline: 0
+    minRomanceAffection: 0

@@ -17,19 +17,15 @@ public class SchoolNPCActor : MonoBehaviour
 
     public void Setup(NPCEncounterSO data)
     {
-        // Spawner가 넘겨준 축제 전용 Encounter를 저장
         encounterData = data;
 
-        // 중요:
-        // portrait는 대화창용 이미지이므로
-        // 월드 SpriteRenderer를 변경하지 않는다.
+        ApplyWorldSprite();
 
         Debug.Log(
             $"[SchoolNPCActor] Setup 완료 / " +
             $"Encounter={(encounterData != null ? encounterData.name : "NULL")}"
         );
     }
-
     public void Consume()
     {
         isConsumed = true;
@@ -45,8 +41,47 @@ public class SchoolNPCActor : MonoBehaviour
         Collider2D col = GetComponent<Collider2D>();
         col.isTrigger = true;
 
+        if (worldSpriteRenderer == null)
+            worldSpriteRenderer = GetComponent<SpriteRenderer>();
+
         if (interactHint != null)
             interactHint.SetActive(false);
+
+        ApplyWorldSprite();
+    }
+    private void ApplyWorldSprite()
+    {
+        if (encounterData == null)
+        {
+            Debug.LogWarning(
+                $"[SchoolNPCActor] EncounterData가 없습니다: {gameObject.name}"
+            );
+            return;
+        }
+
+        if (worldSpriteRenderer == null)
+        {
+            Debug.LogWarning(
+                $"[SchoolNPCActor] SpriteRenderer가 없습니다: {gameObject.name}"
+            );
+            return;
+        }
+
+        if (encounterData.worldSprite == null)
+        {
+            Debug.LogWarning(
+                $"[SchoolNPCActor] WorldSprite가 등록되지 않았습니다: " +
+                $"{encounterData.npcName}"
+            );
+            return;
+        }
+
+        worldSpriteRenderer.sprite = encounterData.worldSprite;
+
+        Debug.Log(
+            $"[SchoolNPCActor] 월드 스프라이트 적용: " +
+            $"{encounterData.npcName} / {encounterData.worldSprite.name}"
+        );
     }
 
     private string GetAlreadyTalkedLine(SchoolNPCType npcType)
@@ -143,8 +178,11 @@ public class SchoolNPCActor : MonoBehaviour
 
         playerInRange = true;
 
-        if (interactHint != null)
-            interactHint.SetActive(true);
+        PlayerInteractionPrompt prompt =
+            other.GetComponent<PlayerInteractionPrompt>();
+
+        if (prompt != null)
+            prompt.ShowPrompt(true);
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -154,7 +192,10 @@ public class SchoolNPCActor : MonoBehaviour
 
         playerInRange = false;
 
-        if (interactHint != null)
-            interactHint.SetActive(false);
+        PlayerInteractionPrompt prompt =
+            other.GetComponent<PlayerInteractionPrompt>();
+
+        if (prompt != null)
+            prompt.ShowPrompt(false);
     }
 }

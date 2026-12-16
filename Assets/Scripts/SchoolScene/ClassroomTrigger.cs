@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ClassroomTrigger : MonoBehaviour
@@ -12,7 +13,12 @@ public class ClassroomTrigger : MonoBehaviour
 
     [Header("Wrong Building Dialogue")]
     [SerializeField] private string speakerName = "나";
-    [SerializeField] private Sprite speakerPortrait;
+
+    [Header("Character Portraits")]
+    [SerializeField] private Sprite defaultPortrait;
+    [SerializeField] private Sprite athletePortrait;
+    [SerializeField] private Sprite honorStudentPortrait;
+    [SerializeField] private Sprite popularStudentPortrait;
 
     private bool playerInRange;
     private Transform playerTransform;
@@ -71,7 +77,7 @@ public class ClassroomTrigger : MonoBehaviour
                     {
                         SchoolNPCUI.Instance.OpenSimpleDialogue(
                             speakerName,
-                            speakerPortrait,
+                            GetCurrentCharacterPortrait(gm),
                             $"이제 {nextBuildingName}으로 가자."
                         );
                     }
@@ -92,7 +98,7 @@ public class ClassroomTrigger : MonoBehaviour
                 {
                     SchoolNPCUI.Instance.OpenSimpleDialogue(
                         speakerName,
-                        speakerPortrait,
+                        GetCurrentCharacterPortrait(gm),
                         "오늘 수업은 다 끝났어."
                     );
                 }
@@ -120,7 +126,7 @@ public class ClassroomTrigger : MonoBehaviour
         {
             SchoolNPCUI.Instance.OpenSimpleDialogue(
                 speakerName,
-                speakerPortrait,
+                GetCurrentCharacterPortrait(gm),
                 message
             );
         }
@@ -128,6 +134,51 @@ public class ClassroomTrigger : MonoBehaviour
         {
             Debug.Log(message);
         }
+    }
+
+    // ======================================
+    // 현재 선택된 캐릭터 초상화 가져오기
+    // ======================================
+
+    private Sprite GetCurrentCharacterPortrait(GameManager gm)
+    {
+        if (gm == null || gm.CurrentPlayer == null)
+            return defaultPortrait;
+
+        string characterId =
+            gm.CurrentPlayer.activeCharacterId;
+
+        Sprite selectedPortrait = defaultPortrait;
+
+        switch (characterId)
+        {
+            case "운동부":
+                selectedPortrait = athletePortrait;
+                break;
+
+            case "우등생":
+                selectedPortrait = honorStudentPortrait;
+                break;
+
+            case "엄친아":
+                selectedPortrait = popularStudentPortrait;
+                break;
+
+            default:
+                selectedPortrait = defaultPortrait;
+                break;
+        }
+
+        if (selectedPortrait == null)
+        {
+            Debug.LogError(
+                $"[ClassroomTrigger] {characterId} 초상화 Sprite가 없습니다."
+            );
+
+            return defaultPortrait;
+        }
+
+        return selectedPortrait;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
