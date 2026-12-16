@@ -16,6 +16,7 @@ public class NPCEncounterSO : ScriptableObject
     public SchoolNPCType npcType;
     public string npcName;
     public Sprite portrait;
+    public Sprite worldSprite;
 
     [TextArea]
     public string openingLine;

@@ -16,6 +16,7 @@ MonoBehaviour:
   npcType: 2
   npcName: A
   portrait: {fileID: 9033130954255262074, guid: 5ee883e3b99cc6241ae3a7c034bf9d50, type: 3}
+  worldSprite: {fileID: -7497380139104854833, guid: 747d7f41a0502534c81bda86d95b602b, type: 3}
   openingLine: "\uC774\uBC88\uC5D0 \uACFC\uD305 \uD558\uB824\uB294\uB370 \uB108\uB3C4
     \uAC08\uB798?"
   stageIndex: 3
